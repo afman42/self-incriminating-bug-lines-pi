@@ -14,13 +14,18 @@ def validate(text):
         raise ValueError("entry text is too long: %d characters" % len(text))
 
 
-def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+def write_entry(out_dir, text=ENTRY_TEXT):
     os.makedirs(out_dir, exist_ok=True)
-    validate(ENTRY_TEXT)
+    validate(text)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="") as handle:
-        handle.write(ENTRY_TEXT)
+        handle.write(text)
+    return path
+
+
+def main():
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    path = write_entry(out_dir)
     print("wrote %d characters to %s" % (len(ENTRY_TEXT), path))
 
 
